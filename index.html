@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Generador de Nombres de Usuario</title>
+</head>
+<body>
+  <h1>Generador de Nombre de Usuario</h1>
+  <p>Abre la consola del navegador (F12 / Ctrl+Shift+I) para ver el resultado, o usa el botón.</p>
+  <button id="generar">Generar nombre de usuario</button>
+  <div id="resultado" style="margin-top:1em;font-weight:bold;"></div>
+
+  <script>
+    // Función auxiliar para normalizar y quitar acentos
+    function quitarDiacriticos(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function generarNombreUsuarioPrompt() {
+      let nombre = prompt('Ingresa tu nombre:');
+      let apellido = prompt('Ingresa tu apellido:');
+
+      // Validaciones básicas
+      if (nombre === null || apellido === null) {
+        console.log('Operación cancelada por el usuario.');
+        return null;
+      }
+
+      nombre = nombre.trim();
+      apellido = apellido.trim();
+
+      if (nombre.length === 0 || apellido.length === 0) {
+        console.log('Debe ingresar nombre y apellido válidos.');
+        return null;
+      }
+
+      // Normalizar (quitar tildes)
+      nombre = quitarDiacriticos(nombre);
+      apellido = quitarDiacriticos(apellido);
+
+      // Inicial del nombre
+      const inicial = nombre.slice(0, 1).toLowerCase();
+
+      // Primeras 3 letras del apellido (si tiene menos, usar lo que haya)
+      const apFragment = apellido.slice(0, 3).toLowerCase();
+
+      // Número aleatorio de dos dígitos entre 10 y 99 (incluidos)
+      const numero = Math.floor(Math.random() * 90) + 10;
+
+      const usuario = inicial + apFragment + numero;
+
+      console.log('Tu nuevo nombre de usuario es: ' + usuario);
+      return usuario;
+    }
+
+    // Botón para generar y mostrar en la página
+    document.getElementById('generar').addEventListener('click', function () {
+      const user = generarNombreUsuarioPrompt();
+      const cont = document.getElementById('resultado');
+      if (user) {
+        cont.textContent = 'Tu nuevo nombre de usuario es: ' + user;
+      } else {
+        cont.textContent = 'No se generó usuario.';
+      }
+    });
+
+    // También puedes llamar la función al cargar si quieres:
+    // generarNombreUsuarioPrompt();
+  </script>
+</body>
+</html>
